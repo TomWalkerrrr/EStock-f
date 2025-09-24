@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <meta name="author" content="Votre Nom">
+    <meta name="description" content="Système intelligent de gestion d'inventaire avec alertes visuelles et sonores">
+    <meta name="keywords" content="gestion de stock, inventaire, alertes, localStorage, JavaScript, HTML, CSS">
+    <meta name="author" content="Jean-Claude lugo, ljc832016@gmail.com">
+    <meta name="robots" content="index, follow">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="shortcut icon" href="images/icone.png" type="image/x-icon">
+
+    <!-- Titre de la page -->
+    <title>Gestion de stock dynamiquement</title>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="header">
+            <h1>
+                🧠 Gestion des stocks année : <span id="currentYear"></span>
+            </h1>
+            <!-- Météo + date/heure -->
+            <div class="header-info">
+                <div id="weather">🌤️ Météo à Fréjus...</div>
+                <div id="dateTime"></div>
+            </div>
+            <!-- Météo + date/heure -->
+
+            <p>Système de gestion d'inventaire avec alertes visuelles et sonores</p>
+            <p class="texte-centre-blanc">
+                Faites défiler la page pour voir apparaître le bouton retour haut de page ⬆️
+            </p>
+        </div>
+        <div class="main-content">
+
+            <!-- Etat général des stocks -->
+            <div class="stats-bar">
+
+                <div class="stat-item">
+                    <div class="stat-number" id="totalProducts">0</div>
+                    <div class="stat-label">Produits</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-number" id="totalStock">0</div>
+                    <div class="stat-label">Stock total</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-number" id="lowStockCount">0</div>
+                    <div class="stat-label">Alertes</div>
+                </div>
+
+            </div>
+            <!-- Etat général des stocks -->
+
+            <!-- Formulaire d'ajout -->
+            <div class="form-section">
+                <h2>➕ Ajouter un nouveau produit</h2>
+                <div class="form-group">
+                    <input type="text" id="productName" placeholder="Nom du produit" class="form-input">
+                    <input type="number" id="productStock" placeholder="Stock initial" min="0" class="form-input">
+                    <button type="button" onclick="addProduct()" class="btn btn-primary">Ajouter produit</button>
+                    <!-- NOUVEAU : bouton d’export CSV -->
+                    <button type="button" onclick="exportCSV()" class="btn btn-edit"
+                        title="Exporter l'état des stocks en CSV">Exporter CSV</button>
+                </div>
+            </div>
+            <!-- Formulaire d'ajout -->
+
+            <!-- Formulaire pour faire le trie -->
+
+
+            <!-- Barre de recherche -->
+            <div class="form-section">
+                <h2>🔎 Rechercher un produit</h2>
+                <div class="form-group">
+                    <input type="text" id="searchInput" placeholder="Tapez le nom du produit..." class="form-input">
+                    <button type="button" onclick="searchProducts()" class="btn btn-primary">Rechercher</button>
+                </div>
+            </div>
+            <!-- Barre de recherche -->
+
+            <!--tri des produits-->
+            <div class="form-section">
+                <h2>⚙️ Tri des produits</h2>
+                <div class="form-group">
+                    <select id="sortSelect" class="form-input">
+                        <option value="">-choisir un tri</option>
+                        <option value="asc">Nom (A-Z)</option>
+                        <option value="desc">Nom (Z-A)</option>
+                        <option value="stockAsc">Stock (croissant)</option>
+                        <option value="stockDesc">Stock (décroissant)</option>
+                    </select>
+                    <button type="button" onclick="sortProducts()" class="btn btn-primary">Trier</button>
+                </div>
+            </div>
+            <!--tri des produits-->
+
+
+            <!-- Formulaire pour faire le trie -->
+
+
+            <!-- Grille des produits -->
+            <div id="stockContainer" class="stock-grid"></div>
+
+            <!-- État vide -->
+            <div id="emptyState" class="empty-state">
+                <h3>📦 Aucun produit en stock actuellement</h3>
+                <p>Commencez par ajouter votre premier produit ci-dessus !</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Alerte flottante -->
+    <div id="alert" class="alert"></div>
+    <!-- Alerte flottante -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
